@@ -1,0 +1,18 @@
+[
+  {
+    "code": "GALR001",
+    "name": "Gale Reef",
+    "length": "4 nights",
+    "price": 799,
+    "summary": "Sed et augue lorem. In sit amet placerat arcu. Mauris volutpat ipsum ac justo mollis vel vestibulum orci gravida.",
+    "image": "/images/reef1.jpg"
+  },
+  {
+    "code": "MONTR002",
+    "name": "Monterey Bay",
+    "length": "3 nights",
+    "price": 599,
+    "summary": "Etiam convallis mi vel risus pretium sodales. Etiam nunc lorem ullamcorper vitae laoreet.",
+    "image": "/images/reef2.jpg"
+  }
+]
