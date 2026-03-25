@@ -3,16 +3,20 @@
     "code": "GALR001",
     "name": "Gale Reef",
     "length": "4 nights",
-    "price": 799,
-    "summary": "Sed et augue lorem. In sit amet placerat arcu. Mauris volutpat ipsum ac justo mollis vel vestibulum orci gravida.",
-    "image": "/images/reef1.jpg"
+    "start": "2024-06-15T00:00:00.000Z",
+    "resort": "Gale Reef Resort",
+    "perPerson": "799",
+    "image": "/images/reef1.jpg",
+    "description": "Sed et augue lorem. In sit amet placerat arcu. Mauris volutpat ipsum ac justo mollis vel vestibulum orci gravida."
   },
   {
     "code": "MONTR002",
     "name": "Monterey Bay",
     "length": "3 nights",
-    "price": 599,
-    "summary": "Etiam convallis mi vel risus pretium sodales. Etiam nunc lorem ullamcorper vitae laoreet.",
-    "image": "/images/reef2.jpg"
+    "start": "2024-07-10T00:00:00.000Z",
+    "resort": "Monterey Bay Lodge",
+    "perPerson": "599",
+    "image": "/images/reef2.jpg",
+    "description": "Etiam convallis mi vel risus pretium sodales. Etiam nunc lorem ullamcorper vitae laoreet."
   }
 ]
