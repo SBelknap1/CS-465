@@ -4,9 +4,14 @@ var path = require('path');
 var cookieParser = require('cookie-parser');
 var logger = require('morgan');
 
-// Add path to app_server
+// Connect to MongoDB (moved to app_api)
+require('./app_api/models/db');
+
+// Website routes (app_server)
 var indexRouter = require('./app_server/routes/index');
 
+// API routes (new for Module 5)
+var apiRouter = require('./app_api/routes/index');
 
 var app = express();
 
@@ -24,8 +29,11 @@ app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 
-// Use the app_server routes
+// Website routes
 app.use('/', indexRouter);
+
+// API routes
+app.use('/api', apiRouter);
 
 // catch 404 and forward to error handler
 app.use(function(req, res, next) {

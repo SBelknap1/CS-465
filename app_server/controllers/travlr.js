@@ -1,18 +1,40 @@
-const fs = require('fs');
-const path = require('path');
+// app_server/controllers/travlr.js
 
-// Path to trips.json in the project root
-const tripsFile = path.join(__dirname, '..', '..', 'trips.json');
+const tripsEndpoint = 'http://localhost:3000/api/trips';
 
-const travel = (req, res) => {
-  // Read and parse JSON data
-  const tripsData = JSON.parse(fs.readFileSync(tripsFile));
+const options = {
+  method: 'GET',
+  headers: {
+    'Accept': 'application/json'
+  }
+};
 
-  // Render travel.hbs with dynamic data
-  res.render('travel', {
-    title: 'Travlr Getaways',
-    trips: tripsData
-  });
+const travel = async (req, res) => {
+  try {
+    const response = await fetch(tripsEndpoint, options);
+
+    if (!response.ok) {
+      return res.status(response.status).send("Error fetching trip data");
+    }
+
+    const trips = await response.json();
+
+    if (!Array.isArray(trips)) {
+      return res.status(500).send("API did not return an array");
+    }
+
+    if (trips.length === 0) {
+      return res.status(404).send("No trips found in the database");
+    }
+
+    res.render('travel', {
+      title: 'Travlr Getaways',
+      trips: trips
+    });
+
+  } catch (err) {
+    res.status(500).send(err.message);
+  }
 };
 
 module.exports = {
