@@ -3,6 +3,7 @@ var express = require('express');
 var path = require('path');
 var cookieParser = require('cookie-parser');
 var logger = require('morgan');
+var cors = require('cors');   // ⭐ ADDED FOR MODULE 6
 
 // Connect to MongoDB (moved to app_api)
 require('./app_api/models/db');
@@ -14,6 +15,9 @@ var indexRouter = require('./app_server/routes/index');
 var apiRouter = require('./app_api/routes/index');
 
 var app = express();
+
+// ⭐ ENABLE CORS FOR ANGULAR FRONTEND
+app.use(cors());
 
 // view engine setup
 app.set('views', path.join(__dirname, 'app_server', 'views'));
